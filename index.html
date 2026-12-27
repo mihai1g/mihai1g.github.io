@@ -3,17 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="description" content="2027: one screen for today's blocks, the weekly numbers and the year's milestones." />
+    <meta name="theme-color" content="#eff1f4" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Three goals, three coaches, one year: what to do now, and whether you are ahead of the plan." />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <title>2027</title>
-    <script type="module" crossorigin src="./assets/index-CtPh6a9k.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Eqx9WJAV.css">
+    <script>
+      // The saved light/dark choice, before the first paint (see src/lib/theme.ts).
+      try {
+        var t = (JSON.parse(localStorage.getItem('y2027:settings') || '{}') || {}).theme;
+        if (t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#0b0c0f';
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-CXHTGAuE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cul7H7W9.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="root"></div>
